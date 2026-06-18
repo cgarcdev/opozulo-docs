@@ -2,221 +2,418 @@
 <html>
 
 <head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width'>
-    <title>Terms &amp; Conditions</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terms &amp; Conditions - OpoZulo</title>
     <style>
         body {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            padding: 1em;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #334155;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+            background-color: #f8fafc;
+            position: relative;
+        }
+        .lang-toggle {
+            position: absolute;
+            top: 2rem;
+            right: 1.5rem;
+            display: flex;
+            background: #e2e8f0;
+            border-radius: 8px;
+            padding: 2px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .lang-btn {
+            background: none;
+            border: none;
+            padding: 6px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .lang-btn.active {
+            background: #ffffff;
+            color: #0f172a;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        h1, h2, strong {
+            color: #0f172a;
+        }
+        h1 {
+            font-size: 1.75rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        h2 {
+            font-size: 1.25rem;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        p {
+            margin-bottom: 1rem;
+        }
+        ul {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+        a {
+            color: #4f46e5;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #e2e8f0;
+            margin: 2rem 0;
+        }
+        .section-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+        .section-box strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #0f172a;
+                color: #cbd5e1;
+            }
+            .lang-toggle {
+                background: #1e293b;
+            }
+            .lang-btn.active {
+                background: #334155;
+                color: #ffffff;
+            }
+            h1, h2, strong {
+                color: #f1f5f9;
+            }
+            h1 {
+                border-color: #1e293b;
+            }
+            .section-box {
+                background: #1e293b;
+                border-color: #334155;
+            }
+            a {
+                color: #818cf8;
+            }
+            hr {
+                border-color: #1e293b;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding-top: 5rem;
+            }
+            .lang-toggle {
+                top: 1rem;
+                right: 1rem;
+            }
         }
     </style>
+    <script>
+        function setLanguage(lang) {
+            document.querySelectorAll('.lang-content').forEach(el => {
+                el.style.display = 'none';
+            });
+            document.getElementById('lang-' + lang).style.display = 'block';
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('btn-' + lang).classList.add('active');
+            
+            localStorage.setItem('opozulo-docs-lang', lang);
+        }
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('opozulo-docs-lang') || 'es';
+            setLanguage(savedLang);
+        });
+    </script>
 </head>
 
 <body>
-    <strong>Terms &amp; Conditions</strong><br>
-    <p>These terms and conditions apply to the OpoZulo app for mobile devices, together with any related services
-        operated by cgarcdev (collectively, the "Application"). cgarcdev is hereby referred to as the "Service
-        Provider".</p><br>
-    <p>By downloading or using the Application, you agree to these Terms and Conditions. You should read them carefully
-        before using the Application.</p><br>
-    <div><strong>License to use the Application</strong>
-        <p>Subject to your compliance with these Terms, the Service Provider grants you a limited, non-exclusive,
-            non-transferable, revocable license to install and use the Application on a mobile device for personal or
-            internal business purposes. You may not reproduce, distribute, modify, create derivative works from, reverse
-            engineer, decompile, or disassemble the Application, except as and only to the extent that such activity is
-            expressly permitted by applicable law.</p>
-    </div><br><strong>Intellectual Property</strong>
-    <p>The Service Provider retains all intellectual property rights in the Application, including its code, design,
-        trademarks, service marks, trade names, logos, and branding (the "IP"). Nothing in these Terms grants you any
-        license or right to use the Service Provider's trademarks, logos, or branding for any purpose. You agree not to
-        remove, alter, or obscure any copyright, trademark, or other proprietary notices displayed in or on the
-        Application.</p><br><strong>Termination</strong>
-    <p>The Service Provider may suspend your access to the Application or services if you materially breach these Terms.
-        The Service Provider will provide you with written notice of the breach and, where the breach is capable of
-        cure, you will have 14 days from receipt of notice to remedy the breach. If you fail to cure the breach within
-        that period, the Service Provider may terminate your access.</p><br>
-    <p>The Service Provider may suspend or terminate your access immediately without notice if you violate applicable
-        law, infringe intellectual property rights, or engage in activity that could cause harm to other users or the
-        Service Provider.</p><br>
-    <p>Upon termination, your right to use the Application will end and you must delete all copies from your devices.
-    </p><br>
-    <p>By accessing and using this Application, you represent that you are legally permitted to use it in your
-        jurisdiction. You must be at least 16 years of age (the age of digital consent in your jurisdiction) to use the
-        Application. If you are below 16, a parent or legal guardian must review and accept these Terms on your behalf.
-    </p>
-    <div><br>
-        <p>Unauthorized copying, modification of the Application, any part of the Application, or the Service Provider's
-            trademarks is strictly prohibited. Any attempts to extract the source code of the Application, translate the
-            Application into other languages, or create derivative versions are not permitted. All trademarks,
-            copyrights, database rights, and other intellectual property rights related to the Application remain the
-            property of the Service Provider.</p>
-    </div><br><strong>User-Generated Content and Acceptable Use</strong>
-    <p>If this Application allows users to post, share, or upload content, you agree not to post content that:</p>
-    <ul>
-        <li>Is illegal or violates third-party intellectual property rights (copyright, trademark, patents)</li>
-        <li>Is abusive, threatening, harassing, defamatory, or hate speech</li>
-        <li>Contains discrimination or incitement to violence or illegal activity</li>
-        <li>Is spam, phishing, or contains malware</li>
-        <li>Violates the privacy or personal data rights of others</li>
-        <li>Is misleading, false, or deceptive</li>
-        <li>Contains explicit violence or sexual content (unless age-gated appropriately)</li>
-    </ul><br>
-    <p>The Service Provider reserves the right to:</p>
-    <ul>
-        <li>Remove or disable access to content that violates these guidelines</li>
-        <li>Suspend or terminate accounts of users who repeatedly violate these guidelines</li>
-        <li>Cooperate with law enforcement if illegal content is reported</li>
-        <li>Moderate, filter, or hide content that violates these Terms, applicable law, or the guidelines set out above
-        </li>
-    </ul><br>
-    <p>Content submitted through the Application may be visible to other users or to the public, depending on how the
-        Application functions.</p><br>
-    <p>If you believe content violates these Terms, infringes your rights, or is unlawful, you may report it to the
-        Service Provider at fabudev0@gmail.com. The report should include enough information for the Service Provider to
-        identify the content, evaluate the complaint, and contact you if follow-up is required.</p><br>
-    <p>Where the Application provides such features, you may also report content, block other users, or mute
-        notifications directly through the Application's interface. The Service Provider will review in-app reports with
-        the same standards described in these Terms.</p><br>
-    <p>The Service Provider may review reported content, request additional information where necessary, remove or
-        restrict access to content, and take action against the responsible account where appropriate. Users affected by
-        moderation decisions may contact the Service Provider at fabudev0@gmail.com to request further review. The
-        Service Provider will respond to appeals within a reasonable period and provide the reasons for any upheld
-        moderation decision, subject to applicable law.</p><br>
-    <p>By submitting User-Generated Content you grant the Service Provider a non-exclusive, worldwide, royalty-free
-        license to use, reproduce, distribute, prepare derivative works of, display and perform the content in
-        connection with the Application and the Service Provider's business. This license does not grant the Service
-        Provider the right to sell or sublicense your content to third parties independently of the Application. You
-        represent and warrant that you own or control all rights in the content you post and that use of the content
-        does not violate these Terms or applicable law.</p><br>
-    <p>Your content may include personal data. Processing of personal data related to User-Generated Content is governed
-        by the Privacy Policy. Do not post personal data of others without their consent.</p><br>
-    <p>The Service Provider is dedicated to ensuring that the Application is as beneficial and efficient as possible. As
-        such, they reserve the right to modify the Application or charge for their services at any time and for any
-        reason. The Service Provider assures you that any charges for the Application or its services will be clearly
-        communicated to you.</p><br>
-    <p>The Application stores and processes personal data that you have provided to the Service Provider in order to
-        provide the Service. It is your responsibility to maintain the security of your phone and access to the
-        Application. The Service Provider strongly advises against jailbreaking or rooting your phone, which involves
-        removing software restrictions and limitations imposed by the official operating system of your device. Such
-        actions could expose your phone to malware, viruses, malicious programs, compromise your phone's security
-        features, and may result in the Application not functioning correctly or at all.</p>
-    <div>
-        <p>Please note that the Application utilizes third-party services that have their own Terms and Conditions.
-            Below are the links to the Terms and Conditions of the third-party service providers used by the
-            Application:</p>
+    <div class="lang-toggle">
+        <button id="btn-es" class="lang-btn" onclick="setLanguage('es')">Español</button>
+        <button id="btn-en" class="lang-btn" onclick="setLanguage('en')">English</button>
+    </div>
+
+    <!-- Spanish Content -->
+    <div id="lang-es" class="lang-content" style="display: none;">
+        <h1>Términos y Condiciones</h1>
+        <p>Estos términos y condiciones se aplican a la aplicación OpoZulo para dispositivos móviles, junto con cualquier servicio relacionado operado por cgarcdev (en adelante, denominados colectivamente la "Aplicación"). Se hará referencia a cgarcdev como el "Proveedor del Servicio".</p>
+        <p>Al descargar o utilizar la Aplicación, aceptas estos Términos y Condiciones. Debes leerlos atentamente antes de usar la Aplicación.</p>
+        
+        <h2>Licencia de uso de la Aplicación</h2>
+        <p>Sujeto al cumplimiento de estos Términos, el Proveedor del Servicio te concede una licencia limitada, no exclusiva, no transferible y revocable para instalar y utilizar la Aplicación en un dispositivo móvil para fines personales o comerciales internos. No puedes reproducir, distribuir, modificar, crear trabajos derivados, realizar ingeniería inversa, descompilar o desensamblar la Aplicación, excepto y únicamente en la medida en que dicha actividad esté expresamente permitida por la ley aplicable.</p>
+        
+        <h2>Propiedad Intelectual</h2>
+        <p>El Proveedor del Servicio conserva todos los derechos de propiedad intelectual de la Aplicación, incluido su código, diseño, marcas comerciales, marcas de servicio, nombres comerciales, logotipos y marca (la "PI"). Nada en estos Términos te concede ninguna licencia o derecho a utilizar las marcas comerciales, logotipos o marcas del Proveedor del Servicio para ningún propósito. Aceptas no eliminar, alterar u ocultar ningún derecho de autor, marca registrada u otros avisos de propiedad que se muestren en la Aplicación.</p>
+        
+        <h2>Rescisión</h2>
+        <p>El Proveedor del Servicio puede suspender tu acceso a la Aplicación o los servicios si incumples materialmente estos Términos. El Proveedor del Servicio te proporcionará una notificación por escrito del incumplimiento y, cuando el incumplimiento pueda subsanarse, dispondrás de 14 días a partir de la recepción de la notificación para solucionarlo. Si no corriges el incumplimiento dentro de ese período, el Proveedor del Servicio podrá rescindir tu acceso.</p>
+        <p>El Proveedor del Servicio puede suspender o rescindir tu acceso de forma inmediata y sin previo aviso si violas la ley aplicable, infringes los derechos de propiedad intelectual o realizas actividades que puedan causar daño a otros usuarios o al Proveedor del Servicio.</p>
+        <p>Tras la rescisión, tu derecho a utilizar la Aplicación finalizará y deberás eliminar todas las copias de tus dispositivos.</p>
+        
+        <p>Al acceder y utilizar esta Aplicación, declaras que estás legalmente autorizado para usarla en tu jurisdicción. Debes tener al menos 16 años (la edad de consentimiento digital en tu jurisdicción) para usar la Aplicación. Si eres menor de 16 años, un padre o tutor legal debe revisar y aceptar estos Términos en tu nombre.</p>
+        
+        <p>La copia o modificación no autorizada de la Aplicación, de cualquier parte de la misma o de las marcas comerciales del Proveedor del Servicio está estrictamente prohibida. No se permite ningún intento de extraer el código fuente de la Aplicación, traducir la Aplicación a otros idiomas o crear versiones derivadas. Todas las marcas comerciales, derechos de autor, derechos de bases de datos y otros derechos de propiedad intelectual relacionados con la Aplicación siguen siendo propiedad del Proveedor del Servicio.</p>
+        
+        <h2>Contenido Generado por el Usuario y Uso Aceptable</h2>
+        <p>Si esta Aplicación permite a los usuarios publicar, compartir o cargar contenido, aceptas no publicar contenido que:</p>
         <ul>
-            <li><a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Google Play
-                    Services</a></li>
-            <li><a href="https://www.revenuecat.com/terms" target="_blank" rel="noopener noreferrer">RevenueCat</a></li>
+            <li>Sea ilegal o viole los derechos de propiedad intelectual de terceros (derechos de autor, marcas comerciales, patentes)</li>
+            <li>Sea abusivo, amenazante, acosador, difamatorio o constituya discurso de odio</li>
+            <li>Contenga discriminación o incitación a la violencia o actividades ilegales</li>
+            <li>Sea spam, phishing o contenga malware</li>
+            <li>Viole la privacidad o los derechos de datos personales de terceros</li>
+            <li>Sea engañoso, falso o fraudulento</li>
+            <li>Contenga violencia explícita o contenido sexual (a menos que esté restringido por edad adecuadamente)</li>
         </ul>
-    </div><br>
-    <div>
-        <p>Please be aware that the Service Provider does not assume responsibility for certain aspects. Some functions
-            of the Application require an active internet connection, which can be Wi-Fi or provided by your mobile
-            network provider. The Service Provider cannot be held responsible if the Application does not function at
-            full capacity due to lack of access to Wi-Fi or if you have exhausted your data allowance.</p><br>
-        <p>If you are using the application outside of a Wi-Fi area, please be aware that your mobile network provider's
-            agreement terms still apply. Consequently, you may incur charges from your mobile provider for data usage
-            during the connection to the application, or other third-party charges. By using the application, you accept
-            responsibility for any such charges, including roaming data charges if you use the application outside of
-            your home territory (i.e., region or country) without disabling data roaming. If you are not the bill payer
-            for the device on which you are using the application, they assume that you have obtained permission from
-            the bill payer.</p>
-    </div><!----><br>
-    <p>Similarly, the Service Provider cannot always assume responsibility for your usage of the application. For
-        instance, it is your responsibility to ensure that your device remains charged. If your device runs out of
-        battery and you are unable to access the Service, the Service Provider cannot be held responsible.</p><br>
-    <p>Nothing in these Terms shall limit any rights you have under applicable consumer protection laws that cannot be
-        lawfully excluded.</p><strong>Limitation of Liability</strong>
-    <p>To the fullest extent permitted by law, the Service Provider shall not be liable for any indirect, incidental,
-        special, consequential, or punitive damages, including but not limited to lost profits, data loss, or business
-        interruption, even if advised of the possibility of such damages.</p><br>
-    <p>However, the Service Provider retains full liability for:</p>
-    <ul>
-        <li>Death or personal injury caused by negligence</li>
-        <li>Fraud or fraudulent misrepresentation</li>
-        <li>Any other liability that cannot be excluded or limited under applicable law</li>
-    </ul><br>
-    <p>To the fullest extent permitted by law, the total liability of the Service Provider for any claim shall not
-        exceed the amount paid by you to the Service Provider for the Application in the 12 months preceding the claim,
-        or the minimum amount that must be paid under applicable law, whichever is greater. If the Application is
-        provided free of charge, this means the Service Provider's liability is limited to the minimum amount permitted
-        by applicable law.</p><br>
-    <p>The Service Provider accepts no liability for any loss, direct or indirect, that you experience as a result of
-        relying entirely on third-party information provided through this Application, or for inaccuracies in content
-        provided by third parties.</p><br><strong>Indemnification</strong>
-    <p>To the fullest extent permitted by law, you agree to indemnify and hold harmless the Service Provider, its
-        affiliates, officers, directors, employees and agents from and against any claims, liabilities, damages, losses
-        and expenses, including reasonable legal fees, arising out of or directly related to your breach of these Terms
-        or your intentional misuse of the Application, including User-Generated Content you submit in violation of these
-        Terms.</p><br>
-    <p>This indemnification does not apply to claims arising from the Service Provider's own negligence, breach of these
-        Terms, or violation of applicable law. In jurisdictions where consumer indemnification is restricted by law,
-        this clause shall be limited to the maximum extent permitted.</p><br><!---->
-    <p>The Service Provider may wish to update the application at some point. The application is currently available as
-        per the requirements for the operating system (and for any additional systems they decide to extend the
-        availability of the application to) may change, and you will need to download the updates if you want to
-        continue using the application. The Service Provider does not guarantee that it will always update the
-        application so that it is relevant to you and/or compatible with the particular operating system version
-        installed on your device. You should accept updates when offered; if you choose not to, the Service Provider may
-        cease to support earlier versions and the Application may not function properly. The Service Provider may also
-        wish to cease providing the application and may terminate its use at any time without providing termination
-        notice to you. Unless they inform you otherwise, upon any termination, (a) the rights and licenses granted to
-        you in these terms will end; (b) you must cease using the application, and (if necessary) delete it from your
-        device.</p><br><strong>Governing Law and Jurisdiction</strong><br>
-    <p>These Terms and Conditions are governed by the laws of the jurisdiction in which the Service Provider is
-        established, excluding conflict of law rules, except to the extent mandatory consumer protection laws provide
-        otherwise.</p><br>
-    <p>Any dispute arising out of or relating to these Terms will be brought before the courts that have jurisdiction
-        under applicable law. Nothing in this clause limits any rights you may have to bring a claim in a court that is
-        competent under mandatory law.</p><br><strong>DSA Compliance (Digital Services Act)</strong><br>
-    <p>If the Application is an intermediary service as defined under the Digital Services Act (Regulation (EU)
-        2022/2065, "DSA"), the following provisions apply in addition to the terms above.</p><br>
-    <p><strong>Point of Contact: </strong>The Service Provider maintains a single point of contact for direct
-        communication with EU authorities and recipients of the service, reachable at fabudev0@gmail.com. Where the
-        Service Provider is established outside the European Union, a legal representative in the EU has been designated
-        in accordance with Article 13 of the DSA.</p><br><!----><br>
-    <p><strong>Content Moderation and Statement of Reasons: </strong>When the Service Provider restricts access to
-        content, suspends or terminates an account, or otherwise limits the availability of the Application's features,
-        a clear and specific statement of reasons will be provided to the affected user. The statement will include the
-        nature of the restriction, the legal or contractual basis for the decision, and information on available redress
-        mechanisms, in accordance with Article 17 of the DSA.</p><br>
-    <p><strong>Notice and Action: </strong>Users and third parties may submit notices of allegedly illegal content
-        through the contact details provided in these Terms. The Service Provider will process notices promptly,
-        diligently, and without automated decision-making where the circumstances require human review. Notices will be
-        acknowledged electronically and a decision communicated without undue delay, in accordance with Article 16 of
-        the DSA.</p><br>
-    <p><strong>Out-of-Court Dispute Settlement: </strong>Disputes regarding content moderation decisions, including
-        decisions to restrict content or suspend accounts, may be submitted to an out-of-court dispute settlement body
-        certified in accordance with Article 21 of the DSA. The Service Provider will engage with such bodies in good
-        faith. Use of out-of-court dispute settlement does not affect your right to seek judicial remedy under
-        applicable law.</p><br>
-    <p><strong>Transparency Reporting: </strong>The Service Provider publishes periodic transparency reports covering
-        content moderation activities, including the volume of notices received, actions taken, and automated means
-        used, in accordance with Article 24 of the DSA. Reports are made available upon request at fabudev0@gmail.com.
-    </p><br>
-    <p>These DSA provisions apply to the extent that the Application qualifies as an intermediary service under the DSA
-        and does not replace or limit any rights or obligations under applicable consumer protection or data protection
-        law.</p><br><strong>Severability</strong>
-    <p>If any provision of these Terms and Conditions is held to be invalid, illegal, or unenforceable by a court of
-        competent jurisdiction, such provision shall be modified to the minimum extent necessary to make it valid and
-        enforceable, and the remaining provisions of these Terms shall remain in full force and effect.</p>
-    <br><strong>Entire Agreement</strong>
-    <p>These Terms and Conditions, together with the Privacy Policy, constitute the entire agreement between you and the
-        Service Provider concerning your use of the Application, superseding any prior agreements or understandings.</p>
-    <br><strong>Changes to These Terms and Conditions</strong>
-    <p>The Service Provider may periodically update their Terms and Conditions. Therefore, you are advised to review
-        this page regularly for any changes. The Service Provider will notify you of any changes by posting the new
-        Terms and Conditions on this page.</p><br>
-    <p>Previous versions of these Terms and Conditions will be maintained and made available upon request by contacting
-        the Service Provider at fabudev0@gmail.com.</p><br>
-    <p>These terms and conditions are effective as of 2026-06-15</p><br><strong>Contact Us</strong>
-    <p>If you have any questions or suggestions about the Terms and Conditions, please do not hesitate to contact the
-        Service Provider at fabudev0@gmail.com.</p>
-    <hr>
-    <p>This Terms &amp; Conditions page was generated by <a href="https://app-privacy-policy-generator.nisrulz.com/"
-            target="_blank" rel="noopener noreferrer">App Privacy Policy Generator</a></p>
+        
+        <p>El Proveedor del Servicio se reserva el derecho de:</p>
+        <ul>
+            <li>Eliminar o deshabilitar el acceso al contenido que viole estas pautas</li>
+            <li>Suspender o cancelar las cuentas de los usuarios que violen repetidamente estas pautas</li>
+            <li>Cooperar con las autoridades policiales si se reporta contenido ilegal</li>
+            <li>Moderar, filtrar u ocultar contenido que viole estos Términos, la ley aplicable o las pautas establecidas anteriormente</li>
+        </ul>
+        
+        <p>El contenido enviado a través de la Aplicación puede ser visible para otros usuarios o para el público, según el funcionamiento de la Aplicación.</p>
+        <p>Si crees que algún contenido infringe estos Términos, viola tus derechos o es ilegal, puedes reportarlo al Proveedor del Servicio en <a href="mailto:fabudev0@gmail.com">fabudev0@gmail.com</a>. El reporte debe incluir suficiente información para que el Proveedor del Servicio pueda identificar el contenido, evaluar la queja y ponerse en contacto contigo si es necesario realizar un seguimiento.</p>
+        <p>Cuando la Aplicación ofrezca tales funciones, también puedes reportar contenido, bloquear a otros usuarios o silenciar notificaciones directamente a través de la interfaz de la Aplicación. El Proveedor del Servicio revisará los reportes dentro de la aplicación con los mismos estándares descritos en estos Términos.</p>
+        <p>El Proveedor del Servicio puede revisar el contenido reportado, solicitar información adicional cuando sea necesario, eliminar o restringir el acceso al contenido y tomar medidas contra la cuenta responsable cuando corresponda. Los usuarios afectados por decisiones de moderación pueden ponerse en contacto con el Proveedor del Servicio en <a href="mailto:fabudev0@gmail.com">fabudev0@gmail.com</a> para solicitar una revisión adicional. El Proveedor del Servicio responderá a las apelaciones dentro de un plazo razonable y proporcionará los motivos de cualquier decisión de moderación confirmada, sujeto a la ley aplicable.</p>
+        <p>Al enviar Contenido Generado por el Usuario, concedes al Proveedor del Servicio una licencia no exclusiva, mundial y libre de regalías para usar, reproducir, distribuir, preparar trabajos derivados, mostrar y ejecutar el contenido en relación con la Aplicación y el negocio del Proveedor del Servicio. Esta licencia no otorga al Proveedor del Servicio el derecho de vender o sublicenciar tu contenido a terceros de forma independiente de la Aplicación. Declaras y garantizas que posees o controlas todos los derechos sobre el contenido que publicas y que el uso del mismo no viola estos Términos ni la ley aplicable.</p>
+        <p>Tu contenido puede incluir datos personales. El procesamiento de datos personales relacionados con el Contenido Generado por el Usuario se rige por la Política de Privacidad. No publiques datos personales de otros sin su consentimiento.</p>
+        
+        <p>El Proveedor del Servicio se dedica a garantizar que la Aplicación sea lo más beneficiosa y eficiente posible. Por ello, se reserva el derecho de modificar la Aplicación o cobrar por sus servicios en cualquier momento y por cualquier motivo. El Proveedor del Servicio te asegura que cualquier cargo por la Aplicación o sus servicios te será comunicado claramente.</p>
+        <p>La Aplicación almacena y procesa los datos personales que has proporcionado al Proveedor del Servicio para prestar el Servicio. Es tu responsabilidad mantener la seguridad de tu teléfono y el acceso a la Aplicación. El Proveedor del Servicio desaconseja encarecidamente el jailbreaking o el rooteo de tu teléfono, que consiste en eliminar las restricciones y limitaciones de software impuestas por el sistema operativo oficial de tu dispositivo. Tales acciones podrían exponer tu teléfono a malware, virus y programas maliciosos, comprometer las funciones de seguridad de tu teléfono y provocar que la Aplicación no funcione correctamente o en absoluto.</p>
+
+        <div class="section-box">
+            <strong>Suscripciones y Condiciones de Pago (OpoZulo PRO)</strong>
+            <p>El acceso a ciertas funciones avanzadas de la Aplicación requiere una suscripción de pago ("OpoZulo PRO"). Al contratar el plan Premium, aceptas las siguientes condiciones:</p>
+            <ul>
+                <li><strong>Procesamiento de Pagos:</strong> Todos los pagos, transacciones y facturaciones se gestionan de forma exclusiva a través de la plataforma de Google Play (Google Play Billing). El Proveedor del Servicio no almacena ni procesa tus datos bancarios o tarjetas de crédito.</li>
+                <li><strong>Renovación Automática:</strong> Las suscripciones (ya sean mensuales o anuales) se renuevan automáticamente por el mismo periodo de tiempo y precio original, a menos que canceles la suscripción al menos 24 horas antes del final del periodo de facturación actual.</li>
+                <li><strong>Política de Cancelación:</strong> Puedes cancelar la renovación automática de tu suscripción en cualquier momento. La cancelación debe gestionarse directamente por el usuario a través de los ajustes de su cuenta de Google Play (Google Play -> Suscripciones -> Cancelar Suscripción). Tras la cancelación, seguirás teniendo acceso a las funciones PRO hasta que termine tu periodo de facturación actual.</li>
+                <li><strong>Política de Reembolsos:</strong> Al ser los pagos gestionados por un tercero (Google), cualquier solicitud de reembolso se regirá por las políticas vigentes de Google Play. Los usuarios deben tramitar sus solicitudes de devolución directamente a través de la plataforma de soporte de Google. El Proveedor del Servicio no realiza devoluciones directas de cobros procesados por las tiendas de aplicaciones.</li>
+            </ul>
+        </div>
+
+        <div>
+            <p>Ten en cuenta que la Aplicación utiliza servicios de terceros que tienen sus propios Términos y Condiciones. A continuación se muestran los enlaces a los Términos y Condiciones de los proveedores de servicios de terceros utilizados por la Aplicación:</p>
+            <ul>
+                <li><a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Google Play Services</a></li>
+                <li><a href="https://www.revenuecat.com/terms" target="_blank" rel="noopener noreferrer">RevenueCat</a></li>
+            </ul>
+        </div>
+        
+        <div>
+            <p>Ten en cuenta que el Proveedor del Servicio no asume responsabilidad por ciertos aspectos. Algunas funciones de la Aplicación requieren una conexión a Internet activa, que puede ser Wi-Fi o proporcionada por tu proveedor de red móvil. El Proveedor del Servicio no se hace responsable si la Aplicación no funciona a su total capacidad debido a la falta de acceso a Wi-Fi o si has agotado tu plan de datos.</p>
+            <p>Si utilizas la aplicación fuera de una zona con Wi-Fi, ten en cuenta que los términos del acuerdo con tu proveedor de red móvil siguen vigentes. En consecuencia, tu proveedor de telefonía móvil puede cobrarte por el uso de datos durante la conexión a la aplicación, u otros cargos de terceros. Al usar la aplicación, aceptas la responsabilidad de dichos cargos, incluidos los cargos por datos en itinerancia (roaming) si utilizas la aplicación fuera de tu territorio de origen (es decir, región o país) sin desactivar la itinerancia de datos. Si no eres el pagador de la factura del dispositivo en el que utilizas la aplicación, asumimos que has obtenido el permiso del pagador de la factura.</p>
+        </div>
+        
+        <p>Del mismo modo, el Proveedor del Servicio no siempre puede asumir la responsabilidad por el uso que hagas de la aplicación. Por ejemplo, es tu responsabilidad asegurarte de que tu dispositivo permanezca cargado. Si tu dispositivo se queda sin batería y no puedes acceder al Servicio, el Proveedor del Servicio no se hace responsable.</p>
+        <p>Nada en estos Términos limitará los derechos que tengas en virtud de las leyes de protección al consumidor aplicables que no puedan excluirse legalmente.</p>
+        
+        <h2>Limitación de Responsabilidad</h2>
+        <p>En la medida máxima permitida por la ley, el Proveedor del Servicio no será responsable de ningún daño indirecto, incidental, especial, consecuente o punitivo, incluidos, entre otros, la pérdida de beneficios, la pérdida de datos o la interrupción del negocio, incluso si se le ha advertido de la posibilidad de tales daños.</p>
+        <p>Sin embargo, el Proveedor del Servicio conserva la responsabilidad total por:</p>
+        <ul>
+            <li>Muerte o lesiones personales causadas por negligencia</li>
+            <li>Fraude o tergiversación fraudulenta</li>
+            <li>Any other liability that cannot be excluded or limited under applicable law</li>
+        </ul>
+        <p>En la medida máxima permitida por la ley, la responsabilidad total del Proveedor del Servicio por cualquier reclamación no superará la cantidad pagada por ti al Proveedor del Servicio por la Aplicación en los 12 meses anteriores a la reclamación, o el importe mínimo que deba pagarse según la ley aplicable, el que sea mayor. Si la Aplicación se proporciona de forma gratuita, esto significa que la responsabilidad del Proveedor del Servicio se limita al importe mínimo permitido por la ley aplicable.</p>
+        <p>El Proveedor del Servicio no acepta ninguna responsabilidad por cualquier pérdida, directa o indirecta, que sufras como resultado de confiar totalmente en la información de terceros proporcionada a través de esta Aplicación, o por inexactitudes en el contenido proporcionado por terceros.</p>
+        
+        <h2>Indemnización</h2>
+        <p>En la medida máxima permitida por la ley, aceptas indemnizar y eximir de responsabilidad al Proveedor del Servicio, sus afiliados, funcionarios, directores, empleados y agentes frente a cualquier reclamación, responsabilidad, daño, pérdida y gasto, incluidos los honorarios legales razonables, que surjan de o estén directamente relacionados con tu incumplimiento de estos Términos o tu uso indebido intencionado de la Aplicación, incluido el Contenido Generado por el Usuario que envíes en violación de estos Términos.</p>
+        <p>Esta indemnización no se aplica a las reclamaciones que surjan de la propia negligencia del Proveedor del Servicio, el incumplimiento de estos Términos o la violación de la ley aplicable. En las jurisdicciones donde la indemnización del consumidor está restringida por ley, esta cláusula se limitará al máximo permitido.</p>
+        
+        <p>Es posible que el Proveedor del Servicio desee actualizar la aplicación en algún momento. La aplicación está disponible actualmente según los requisitos del sistema operativo (y para cualquier sistema adicional al que decidan ampliar la disponibilidad de la aplicación) que pueden cambiar, por lo que tendrás que descargar las actualizaciones si deseas seguir utilizando la aplicación. El Proveedor del Servicio no garantiza que siempre vaya a actualizar la aplicación para que sea relevante para ti y/o compatible con la versión particular del sistema operativo instalada en tu dispositivo. Debes aceptar las actualizaciones cuando se te ofrezcan; si decides no hacerlo, el Proveedor del Servicio puede dejar de dar soporte a las versiones anteriores y es posible que la Aplicación no funcione correctamente. El Proveedor del Servicio también puede desear dejar de proporcionar la aplicación y puede terminar su uso en cualquier momento sin previo aviso de terminación. A menos que se te indique lo contrario, ante cualquier terminación: (a) los derechos y licencias que se te conceden en estos términos finalizarán; (b) deberás dejar de utilizar la aplicación y (si es necesario) eliminarla de tu dispositivo.</p>
+        
+        <h2>Ley Aplicable y Jurisdicción</h2>
+        <p>Estos Términos y Condiciones se rigen por las leyes de la jurisdicción en que está establecido el Proveedor del Servicio, excluyendo las normas de conflicto de leyes, excepto en la medida en que las leyes obligatorias de protección al consumidor dispongan lo contrario.</p>
+        <p>Any dispute arising out of or relating to these Terms will be brought before the courts that have jurisdiction under applicable law. Nothing in this clause limits any rights you may have to bring a claim in a court that is competent under mandatory law.</p>
+        
+        <h2>Cumplimiento de la DSA (Ley de Servicios Digitales)</h2>
+        <p>Si la Aplicación es un servicio intermediario según se define en la Ley de Servicios Digitales (Reglamento (UE) 2022/2065, "DSA"), se aplican las siguientes disposiciones además de los términos anteriores.</p>
+        <p><strong>Punto de Contacto: </strong>El Proveedor del Servicio mantiene un único punto de contacto para la comunicación directa con las autoridades de la UE y los destinatarios del servicio, disponible en <a href="mailto:fabudev0@gmail.com">fabudev0@gmail.com</a>. Cuando el Proveedor del Servicio esté establecido fuera de la Unión Europea, se ha designado un representante legal en la UE de conformidad con el artículo 13 de la DSA.</p>
+        <p><strong>Moderación de Contenido y Exposición de Motivos: </strong>Cuando el Proveedor del Servicio restrinja el acceso al contenido, suspenda o cierre una cuenta, o limite de otro modo la disponibilidad de las funciones de la Aplicación, se proporcionará una exposición de motivos clara y específica al usuario afectado. La declaración incluirá la naturaleza de la restricción, la base legal o contractual de la decisión y la información sobre los mecanismos de recurso disponibles, de conformidad con el artículo 17 de la DSA.</p>
+        <p><strong>Notificación y Acción: </strong>Los usuarios y terceros pueden enviar avisos de contenido presuntamente ilegal a través de los datos de contacto proporcionados en estos Términos. El Proveedor del Servicio procesará las notificaciones con rapidez, diligencia y sin toma de decisiones automatizada cuando las circunstancias requieran una revisión humana. Se acusará recibo de las notificaciones por medios electrónicos y se comunicará una decisión sin demoras indebidas, de conformidad con el artículo 16 de la DSA.</p>
+        <p><strong>Resolución Extrajudicial de Litigios: </strong>Los litigios relativos a las decisiones de moderación de contenidos, incluidas las decisiones de restringir contenidos o suspender cuentas, podrán someterse a un órgano de resolución extrajudicial de litigios certificado de conformidad con el artículo 21 de la DSA. El Proveedor del Servicio colaborará con dichos órganos de buena fe. El uso de la resolución extrajudicial de litigios no afecta a tu derecho a buscar un recurso judicial según la legislación aplicable.</p>
+        <p><strong>Informes de Transparencia: </strong>El Proveedor del Servicio publica informes de transparencia periódicos que cubren las actividades de moderación de contenidos, incluido el volumen de notificaciones recibidas, las acciones tomadas y los medios automatizados utilizados, de conformidad con el artículo 24 de la DSA. Los informes están disponibles previa solicitud en <a href="mailto:fabudev0@gmail.com">fabudev0@gmail.com</a>.</p>
+        <p>Estas disposiciones de la DSA se aplican en la medida en que la Aplicación califique como servicio intermediario según la DSA y no sustituye ni limita ningún derecho u obligación en virtud de las leyes de protección al consumidor o de protección de datos aplicables.</p>
+        
+        <h2>Divisibilidad</h2>
+        <p>Si un tribunal de jurisdicción competente determina que alguna disposición de estos Términos y Condiciones es inválida, ilegal o inaplicable, dicha disposición se modificará en la medida mínima necesaria para hacerla válida y aplicable, y las disposiciones restantes de estos Términos seguirán en pleno vigor y efecto.</p>
+        
+        <h2>Acuerdo Completo</h2>
+        <p>Estos Términos y Condiciones, junto con la Política de Privacidad, constituyen el acuerdo completo entre tú y el Proveedor del Servicio en relación con el uso de la Aplicación, y sustituyen cualquier acuerdo o entendimiento previo.</p>
+        
+        <h2>Cambios a estos Términos y Condiciones</h2>
+        <p>El Proveedor del Servicio puede actualizar periódicamente sus Términos y Condiciones. Por lo tanto, se aconseja revisar esta página regularmente para comprobar si hay cambios. El Proveedor del Servicio te notificará cualquier cambio publicando los nuevos Términos y Condiciones en esta página.</p>
+        <p>Las versiones anteriores de estos Términos y Condiciones se mantendrán y estarán disponibles a solicitud poniéndose en contacto con el Proveedor del Servicio en <a href="mailto:fabudev0@gmail.com">fabudev0@gmail.com</a>.</p>
+        
+        <p>Estos términos y condiciones son efectivos a partir del 2026-06-15.</p>
+        
+        <h2>Contacto</h2>
+        <p>Si tienes alguna pregunta o sugerencia sobre los Términos y Condiciones, no dudes en ponerte en contacto con el Proveedor del Servicio en <a href="mailto:fabudev0@gmail.com">fabudev0@gmail.com</a>.</p>
+        
+        <hr>
+        <p>Esta página de Términos y Condiciones fue generada por <a href="https://app-privacy-policy-generator.nisrulz.com/" target="_blank" rel="noopener noreferrer">App Privacy Policy Generator</a></p>
+    </div>
+
+    <!-- English Content -->
+    <div id="lang-en" class="lang-content" style="display: none;">
+        <h1>Terms &amp; Conditions</h1>
+        <p>These terms and conditions apply to the OpoZulo app for mobile devices, together with any related services operated by cgarcdev (collectively, the "Application"). cgarcdev is hereby referred to as the "Service Provider".</p>
+        <p>By downloading or using the Application, you agree to these Terms and Conditions. You should read them carefully before using the Application.</p>
+        
+        <h2>License to use the Application</h2>
+        <p>Subject to your compliance with these Terms, the Service Provider grants you a limited, non-exclusive, non-transferable, revocable license to install and use the Application on a mobile device for personal or internal business purposes. You may not reproduce, distribute, modify, create derivative works from, reverse engineer, decompile, or disassemble the Application, except as and only to the extent that such activity is expressly permitted by applicable law.</p>
+        
+        <h2>Intellectual Property</h2>
+        <p>The Service Provider retains all intellectual property rights in the Application, including its code, design, trademarks, service marks, trade names, logos, and branding (the "IP"). Nothing in these Terms grants you any license or right to use the Service Provider's trademarks, logos, or branding for any purpose. You agree not to remove, alter, or obscure any copyright, trademark, or other proprietary notices displayed in or on the Application.</p>
+        
+        <h2>Termination</h2>
+        <p>The Service Provider may suspend your access to the Application or services if you materially breach these Terms. The Service Provider will provide you with written notice of the breach and, where the breach is capable of cure, you will have 14 days from receipt of notice to remedy the breach. If you fail to cure the breach within that period, the Service Provider may terminate your access.</p>
+        <p>The Service Provider may suspend or terminate your access immediately without notice if you violate applicable law, infringe intellectual property rights, or engage in activity that could cause harm to other users or the Service Provider.</p>
+        <p>Upon termination, your right to use the Application will end and you must delete all copies from your devices.</p>
+        
+        <p>By accessing and using this Application, you represent that you are legally permitted to use it in your jurisdiction. You must be at least 16 years of age (the age of digital consent in your jurisdiction) to use the Application. If you are below 16, a parent or legal guardian must review and accept these Terms on your behalf.</p>
+        
+        <p>Unauthorized copying, modification of the Application, any part of the Application, or the Service Provider's trademarks is strictly prohibited. Any attempts to extract the source code of the Application, translate the Application into other languages, or create derivative versions are not permitted. All trademarks, copyrights, database rights, and other intellectual property rights related to the Application remain the property of the Service Provider.</p>
+        
+        <h2>User-Generated Content and Acceptable Use</h2>
+        <p>If this Application allows users to post, share, or upload content, you agree not to post content that:</p>
+        <ul>
+            <li>Is illegal or violates third-party intellectual property rights (copyright, trademark, patents)</li>
+            <li>Is abusive, threatening, harassing, defamatory, or hate speech</li>
+            <li>Contains discrimination or incitement to violence or illegal activity</li>
+            <li>Is spam, phishing, or contains malware</li>
+            <li>Violates the privacy or personal data rights of others</li>
+            <li>Is misleading, false, or deceptive</li>
+            <li>Contains explicit violence or sexual content (unless age-gated appropriately)</li>
+        </ul>
+        
+        <p>The Service Provider reserves the right to:</p>
+        <ul>
+            <li>Remove or disable access to content that violates these guidelines</li>
+            <li>Suspend or terminate accounts of users who repeatedly violate these guidelines</li>
+            <li>Cooperate with law enforcement if illegal content is reported</li>
+            <li>Moderate, filter, or hide content that violates these Terms, applicable law, or the guidelines set out above</li>
+        </ul>
+        
+        <p>Content submitted through the Application may be visible to other users or to the public, depending on how the Application functions.</p>
+        <p>If you believe content violates these Terms, infringes your rights, or is unlawful, you may report it to the Service Provider at <a href="mailto:fabudev0@gmail.com">fabudev0@gmail.com</a>. The report should include enough information for the Service Provider to identify the content, evaluate the complaint, and contact you if follow-up is required.</p>
+        <p>Where the Application provides such features, you may also report content, block other users, or mute notifications directly through the Application's interface. The Service Provider will review in-app reports with the same standards described in these Terms.</p>
+        <p>The Service Provider may review reported content, request additional information where necessary, remove or restrict access to content, and take action against the responsible account where appropriate. Users affected by moderation decisions may contact the Service Provider at <a href="mailto:fabudev0@gmail.com">fabudev0@gmail.com</a> to request further review. The Service Provider will respond to appeals within a reasonable period and provide the reasons for any upheld moderation decision, subject to applicable law.</p>
+        <p>By submitting User-Generated Content you grant the Service Provider a non-exclusive, worldwide, royalty-free license to use, reproduce, distribute, prepare derivative works of, display and perform the content in connection with the Application and the Service Provider's business. This license does not grant the Service Provider the right to sell or sublicense your content to third parties independently of the Application. You represent and warrant that you own or control all rights in the content you post and that use of the content does not violate these Terms or applicable law.</p>
+        <p>Your content may include personal data. Processing of personal data related to User-Generated Content is governed by the Privacy Policy. Do not post personal data of others without their consent.</p>
+        
+        <p>The Service Provider is dedicated to ensuring that the Application is as beneficial and efficient as possible. As such, they reserve the right to modify the Application or charge for their services at any time and for any reason. The Service Provider assures you that any charges for the Application or its services will be clearly communicated to you.</p>
+        <p>The Application stores and processes personal data that you have provided to the Service Provider in order to provide the Service. It is your responsibility to maintain the security of your phone and access to the Application. The Service Provider strongly advises against jailbreaking or rooting your phone, which involves removing software restrictions and limitations imposed by the official operating system of your device. Such actions could expose your phone to malware, viruses, malicious programs, compromise your phone's security features, and may result in the Application not functioning correctly or at all.</p>
+
+        <div class="section-box">
+            <strong>Subscriptions and Payment Conditions (OpoZulo PRO)</strong>
+            <p>Access to certain advanced features of the Application requires a paid subscription ("OpoZulo PRO"). By purchasing the Premium plan, you agree to the following conditions:</p>
+            <ul>
+                <li><strong>Payment Processing:</strong> All payments, transactions, and billing are managed exclusively through the Google Play platform (Google Play Billing). The Service Provider does not store or process your banking details or credit card information.</li>
+                <li><strong>Automatic Renewal:</strong> Subscriptions (whether monthly or annual) renew automatically for the same duration and original price, unless you cancel the subscription at least 24 hours before the end of the current billing period.</li>
+                <li><strong>Cancellation Policy:</strong> You can cancel the automatic renewal of your subscription at any time. The cancellation must be managed directly by the user through their Google Play account settings (Google Play -> Subscriptions -> Cancel Subscription). After cancellation, you will continue to have access to PRO features until the end of your current billing period.</li>
+                <li><strong>Refund Policy:</strong> Since payments are managed by a third party (Google), any refund request will be governed by Google Play's current policies. Users must process their refund requests directly through Google's support platform. The Service Provider does not issue direct refunds for charges processed by the app stores.</li>
+            </ul>
+        </div>
+
+        <div>
+            <p>Please note that the Application utilizes third-party services that have their own Terms and Conditions. Below are the links to the Terms and Conditions of the third-party service providers used by the Application:</p>
+            <ul>
+                <li><a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Google Play Services</a></li>
+                <li><a href="https://www.revenuecat.com/terms" target="_blank" rel="noopener noreferrer">RevenueCat</a></li>
+            </ul>
+        </div>
+        
+        <div>
+            <p>Please be aware that the Service Provider does not assume responsibility for certain aspects. Some functions of the Application require an active internet connection, which can be Wi-Fi or provided by your mobile network provider. The Service Provider cannot be held responsible if the Application does not function at full capacity due to lack of access to Wi-Fi or if you have exhausted your data allowance.</p>
+            <p>If you are using the application outside of a Wi-Fi area, please be aware that your mobile network provider's agreement terms still apply. Consequently, you may incur charges from your mobile provider for data usage during the connection to the application, or other third-party charges. By using the application, you accept responsibility for any such charges, including roaming data charges if you use the application outside of your home territory (i.e., region or country) without disabling data roaming. If you are not the bill payer for the device on which you are using the application, they assume that you have obtained permission from the bill payer.</p>
+        </div>
+        
+        <p>Similarly, the Service Provider cannot always assume responsibility for your usage of the application. For instance, it is your responsibility to ensure that your device remains charged. If your device runs out of battery and you are unable to access the Service, the Service Provider cannot be held responsible.</p>
+        <p>Nothing in these Terms shall limit any rights you have under applicable consumer protection laws that cannot be lawfully excluded.</p>
+        
+        <h2>Limitation of Liability</h2>
+        <p>To the fullest extent permitted by law, the Service Provider shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to lost profits, data loss, or business interruption, even if advised of the possibility of such damages.</p>
+        <p>However, the Service Provider retains full liability for:</p>
+        <ul>
+            <li>Death or personal injury caused by negligence</li>
+            <li>Fraud or fraudulent misrepresentation</li>
+            <li>Any other liability that cannot be excluded or limited under applicable law</li>
+        </ul>
+        <p>To the fullest extent permitted by law, the total liability of the Service Provider for any claim shall not exceed the amount paid by you to the Service Provider for the Application in the 12 months preceding the claim, or the minimum amount that must be paid under applicable law, whichever is greater. If the Application is provided free of charge, this means the Service Provider's liability is limited to the minimum amount permitted by applicable law.</p>
+        <p>The Service Provider accepts no liability for any loss, direct or indirect, that you experience as a result of relying entirely on third-party information provided through this Application, or for inaccuracies in content provided by third parties.</p>
+        
+        <h2>Indemnification</h2>
+        <p>To the fullest extent permitted by law, you agree to indemnify and hold harmless the Service Provider, its affiliates, officers, directors, employees and agents from and against any claims, liabilities, damages, losses and expenses, including reasonable legal fees, arising out of or directly related to your breach of these Terms or your intentional misuse of the Application, including User-Generated Content you submit in violation of these Terms.</p>
+        <p>This indemnification does not apply to claims arising from the Service Provider's own negligence, breach of these Terms, or violation of applicable law. In jurisdictions where consumer indemnification is restricted by law, this clause shall be limited to the maximum extent permitted.</p>
+        
+        <p>The Service Provider may wish to update the application at some point. The application is currently available as per the requirements for the operating system (and for any additional systems they decide to extend the availability of the application to) may change, and you will need to download the updates if you want to continue using the application. The Service Provider does not guarantee that it will always update the application so that it is relevant to you and/or compatible with the particular operating system version installed on your device. You should accept updates when offered; if you choose not to, the Service Provider may cease to support earlier versions and the Application may not function properly. The Service Provider may also wish to cease providing the application and may terminate its use at any time without providing termination notice to you. Unless they inform you otherwise, upon any termination, (a) the rights and licenses granted to you in these terms will end; (b) you must cease using the application, and (if necessary) delete it from your device.</p>
+        
+        <h2>Governing Law and Jurisdiction</h2>
+        <p>These Terms and Conditions are governed by the laws of the jurisdiction in which the Service Provider is established, excluding conflict of law rules, except to the extent mandatory consumer protection laws provide otherwise.</p>
+        <p>Any dispute arising out of or relating to these Terms will be brought before the courts that have jurisdiction under applicable law. Nothing in this clause limits any rights you may have to bring a claim in a court that is competent under mandatory law.</p>
+        
+        <h2>DSA Compliance (Digital Services Act)</h2>
+        <p>If the Application is an intermediary service as defined under the Digital Services Act (Regulation (EU) 2022/2065, "DSA"), the following provisions apply in addition to the terms above.</p>
+        <p><strong>Point of Contact: </strong>The Service Provider maintains a single point of contact for direct communication with EU authorities and recipients of the service, reachable at <a href="mailto:fabudev0@gmail.com">fabudev0@gmail.com</a>. Where the Service Provider is established outside the European Union, a legal representative in the EU has been designated in accordance with Article 13 of the DSA.</p>
+        <p><strong>Content Moderation and Statement of Reasons: </strong>When the Service Provider restricts access to content, suspends or terminates an account, or otherwise limits the availability of the Application's features, a clear and specific statement of reasons will be provided to the affected user. The statement will include the nature of the restriction, the legal or contractual basis for the decision, and information on available redress mechanisms, in accordance with Article 17 of the DSA.</p>
+        <p><strong>Notice and Action: </strong>Users and third parties may submit notices of allegedly illegal content through the contact details provided in these Terms. The Service Provider will process notices promptly, diligently, and without automated decision-making where the circumstances require human review. Notices will be acknowledged electronically and a decision communicated without undue delay, in accordance with Article 16 of the DSA.</p>
+        <p><strong>Out-of-Court Dispute Settlement: </strong>Disputes regarding content moderation decisions, including decisions to restrict content or suspend accounts, may be submitted to an out-of-court dispute settlement body certified in accordance with Article 21 of the DSA. The Service Provider will engage with such bodies in good faith. Use of out-of-court dispute settlement does not affect your right to seek judicial remedy under applicable law.</p>
+        <p><strong>Transparency Reporting: </strong>The Service Provider publishes periodic transparency reports covering content moderation activities, including the volume of notices received, actions taken, and automated means used, in accordance with Article 24 of the DSA. Reports are made available upon request at <a href="mailto:fabudev0@gmail.com">fabudev0@gmail.com</a>.</p>
+        <p>These DSA provisions apply to the extent that the Application qualifies as an intermediary service under the DSA and does not replace or limit any rights or obligations under applicable consumer protection or data protection law.</p>
+        
+        <h2>Severability</h2>
+        <p>If any provision of these Terms and Conditions is held to be invalid, illegal, or unenforceable by a court of competent jurisdiction, such provision shall be modified to the minimum extent necessary to make it valid and enforceable, and the remaining provisions of these Terms shall remain in full force and effect.</p>
+        
+        <h2>Entire Agreement</h2>
+        <p>These Terms and Conditions, together with the Privacy Policy, constitute the entire agreement between you and the Service Provider concerning your use of the Application, superseding any prior agreements or understandings.</p>
+        
+        <h2>Changes to These Terms and Conditions</h2>
+        <p>The Service Provider may periodically update their Terms and Conditions. Therefore, you are advised to review this page regularly for any changes. The Service Provider will notify you of any changes by posting the new Terms and Conditions on this page.</p>
+        <p>Previous versions of these Terms and Conditions will be maintained and made available upon request by contacting the Service Provider at <a href="mailto:fabudev0@gmail.com">fabudev0@gmail.com</a>.</p>
+        
+        <p>These terms and conditions are effective as of 2026-06-15</p>
+        
+        <h2>Contact Us</h2>
+        <p>If you have any questions or suggestions about the Terms and Conditions, please do not hesitate to contact the Service Provider at <a href="mailto:fabudev0@gmail.com">fabudev0@gmail.com</a>.</p>
+        
+        <hr>
+        <p>This Terms &amp; Conditions page was generated by <a href="https://app-privacy-policy-generator.nisrulz.com/" target="_blank" rel="noopener noreferrer">App Privacy Policy Generator</a></p>
+    </div>
 </body>
 
 </html>
