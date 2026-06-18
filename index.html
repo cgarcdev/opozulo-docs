@@ -7,8 +7,8 @@
     <style>
         body {
             font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: radial-gradient(circle at top, #1e1e38 0%, #0d0d15 100%);
-            color: #ffffff;
+            background-color: #ffffff;
+            color: #000000;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -20,25 +20,26 @@
         .container {
             text-align: center;
             padding: 2.5rem;
-            background: rgba(255, 255, 255, 0.03);
+            background: #ffffff;
             border-radius: 24px;
-            backdrop-filter: blur(10px);
-            border: 1px rgba(255, 255, 255, 0.08) solid;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border: 1px #e2e8f0 solid;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
             max-width: 400px;
             width: 90%;
         }
         h1 {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, #a5b4fc, #6366f1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-size: 2.2rem;
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            color: #000000;
+            font-weight: 700;
+            letter-spacing: -0.025em;
         }
         p {
-            color: #94a3b8;
+            color: #4b5563;
             font-size: 0.95rem;
             margin-bottom: 2rem;
+            line-height: 1.5;
         }
         .button-group {
             display: flex;
@@ -48,28 +49,28 @@
         .btn {
             padding: 0.85rem 1.5rem;
             font-size: 1rem;
-            font-weight: 500;
+            font-weight: 600;
             color: #ffffff;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #000000;
+            border: 1px solid #000000;
             border-radius: 12px;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.2s ease-in-out;
             text-decoration: none;
             display: inline-block;
         }
         .btn:hover {
-            background: linear-gradient(135deg, #6366f1, #4f46e5);
-            border-color: transparent;
-            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+            background: #ffffff;
+            color: #000000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             transform: translateY(-2px);
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Documentos de Opozulo</h1>
-        <p>Selecciona una opción para ver el documento correspondiente.</p>
+        <h1>OpoZulo</h1>
+        <p>Selecciona un documento para ver sus términos o políticas.</p>
         <div class="button-group">
             <a href="privacy.html" class="btn">Política de Privacidad</a>
             <a href="terms.html" class="btn">Términos y Condiciones</a>
